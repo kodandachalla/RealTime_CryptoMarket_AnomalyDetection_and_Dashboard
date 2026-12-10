@@ -69,7 +69,7 @@ PyFlink, Kafka, PostgreSQL, Grafana) runs inside containers.
 
 ```bash
 # 1. clone and enter the repository
-cd RTBDP_Project
+cd RealTime_CryptoMarket_AnomalyDetection_and_Dashboard
 
 # 2. build images and start all 6 services in dependency order
 docker compose up -d --build

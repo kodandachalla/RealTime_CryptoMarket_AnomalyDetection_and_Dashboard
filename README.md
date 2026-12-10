@@ -1,5 +1,7 @@
 # Real-Time Crypto Market Anomaly Detection & Dashboard
 
+https://kodandachalla.github.io/RealTime_CryptoMarket_AnomalyDetection_and_Dashboard/
+
 A fully Dockerised, end-to-end **real-time streaming pipeline** that monitors live cryptocurrency
 trades and flags market-manipulation patterns as they happen. The entire stack starts with a single
 `docker compose up -d --build` command.

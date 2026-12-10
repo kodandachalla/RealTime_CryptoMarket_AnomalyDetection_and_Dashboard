@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Real-Time Crypto Market Anomaly Detection & Dashboard - Kodanda Challa">
+  <meta name="description" content="Real-time cryptocurrency market anomaly detection pipeline using Binance WebSocket, Apache Kafka, PyFlink CEP, PostgreSQL, and Grafana to detect wash trading, pump-and-dump, and volume spikes.">
+  <meta name="keywords" content="Real-Time Big Data Processing, Apache Flink, Apache Kafka, PyFlink, Cryptocurrency Anomaly Detection, Wash Trading, Pump and Dump, Grafana, Docker Compose, Stream Processing">
+  <meta name="author" content="Kodanda Challa">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Free University of Bozen-Bolzano">
+  <meta property="og:title" content="Real-Time Crypto Market Anomaly Detection & Dashboard">
+  <meta property="og:description" content="Spotting wash trading, pump-and-dump schemes, and volume spikes in live Binance crypto streams within seconds using Apache Kafka, PyFlink, PostgreSQL, and Grafana.">
+  <meta property="og:url" content="https://kodandachalla.github.io/RTBDP_Project/">
+  <meta property="og:image" content="https://kodandachalla.github.io/RTBDP_Project/static/images/architecture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Real-Time Crypto Market Anomaly Detection & Dashboard Architecture">
+  <meta property="article:published_time" content="2026-06-24T00:00:00.000Z">
+  <meta property="article:author" content="Kodanda Challa">
+  <meta property="article:section" content="Real-Time Big Data Processing">
+  <meta property="article:tag" content="Apache Flink">
+  <meta property="article:tag" content="Apache Kafka">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Real-Time Crypto Market Anomaly Detection & Dashboard">
+  <meta name="twitter:description" content="Spotting wash trading, pump-and-dump schemes, and volume spikes in live Binance crypto streams within seconds using Apache Kafka, PyFlink, PostgreSQL, and Grafana.">
+  <meta name="twitter:image" content="https://kodandachalla.github.io/RTBDP_Project/static/images/architecture.png">
+  <meta name="twitter:image:alt" content="Real-Time Crypto Market Anomaly Detection & Dashboard Architecture">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Real-Time Crypto Market Anomaly Detection & Dashboard">
+  <meta name="citation_author" content="Challa, Kodanda">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Real-Time Big Data Processing (2025-2026), Free University of Bozen-Bolzano">
+  <meta name="citation_pdf_url" content="https://kodandachalla.github.io/RTBDP_Project/static/pdfs/RTBDP_Report_Kodanda_Challa.pdf">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Real-Time Crypto Market Anomaly Detection & Dashboard | Kodanda Challa</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Project -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Real-Time Crypto Market Anomaly Detection & Dashboard",
+    "description": "Spotting wash trading, pump-and-dump schemes, and volume spikes in live Binance cryptocurrency trade streams using Apache Kafka, PyFlink, PostgreSQL, and Grafana.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Kodanda Challa",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Free University of Bozen-Bolzano"
+        }
+      }
+    ],
+    "datePublished": "2026-06-24",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Free University of Bozen-Bolzano - Real-Time Big Data Processing"
+    },
+    "url": "https://kodandachalla.github.io/RTBDP_Project/",
+    "image": "https://kodandachalla.github.io/RTBDP_Project/static/images/architecture.png",
+    "keywords": ["Real-Time Big Data Processing", "Apache Kafka", "Apache Flink", "PyFlink", "Crypto Anomaly Detection", "Grafana"],
+    "abstract": "This project watches live cryptocurrency trades and looks for signs of market manipulation as it happens. Trades for six popular coins are streamed directly from Binance via WebSocket through Apache Kafka and Apache Flink (PyFlink) to compute 1-minute and 5-minute OHLC candles and detect wash trading, pump-and-dump schemes, and volume spikes in real time, storing results in PostgreSQL for a live 5-second refresh Grafana dashboard.",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://kodandachalla.github.io/RTBDP_Project/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <!-- Hero / Header -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Real-Time Crypto Market Anomaly Detection &amp; Dashboard</h1>
+            <p class="subtitle is-4" style="margin-top: -0.5rem; color: #4a5568;">
+              Spotting manipulation in live cryptocurrency trading and visualizing alerts within seconds
+            </p>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://github.com/kodandachalla" target="_blank">Kodanda Challa</a>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Free University of Bozen-Bolzano<br>Real-Time Big Data Processing (2025–2026)</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- GitHub Code Link -->
+                <span class="link-block">
+                  <a href="https://github.com/kodandachalla/RTBDP_Project" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>GitHub Code</span>
+                  </a>
+                </span>
+
+                <!-- GitLab Repository Link -->
+                <span class="link-block">
+                  <a href="https://gitlab.inf.unibz.it/kodanda.challa/rtbdp-crypto-anomaly" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-gitlab"></i>
+                    </span>
+                    <span>GitLab Repo</span>
+                  </a>
+                </span>
+
+                <!-- Report PDF Link (place RTBDP_Report_Kodanda_Challa.pdf in static/pdfs/) -->
+                <span class="link-block">
+                  <a href="static/pdfs/RTBDP_Report_Kodanda_Challa.pdf" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Project Report</span>
+                  </a>
+                </span>
+
+                <!-- Presentation Slides Link (place RTBDP_Presentation_Kodanda_Challa.pdf in static/pdfs/) -->
+                <span class="link-block">
+                  <a href="static/pdfs/RTBDP_Presentation_Kodanda_Challa.pdf" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-chalkboard-teacher"></i>
+                    </span>
+                    <span>Slides</span>
+                  </a>
+                </span>
+
+                <!-- Demo Video Jump Link -->
+                <span class="link-block">
+                  <a href="#demo-video"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                    </span>
+                    <span>Live Demo</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Cryptocurrency markets operate 24/7 and generate hundreds of trades per second, making them frequent targets for real-time market manipulation. This project implements an end-to-end streaming pipeline that monitors live trades for six major cryptocurrencies (<strong>BTC, ETH, BNB, SOL, DOGE, and XRP</strong>) directly from the public Binance WebSocket feed and flags anomalies within seconds.
+            </p>
+            <p>
+              A Python collector ingests raw trades into a 6-partition <strong>Apache Kafka</strong> topic (one isolated partition per coin). <strong>Apache Flink (PyFlink)</strong> consumes the stream using event-time watermarks, computes 1-minute and 5-minute OHLC price candles, and runs three stateful Complex Event Processing (CEP) detectors—<strong>Wash Trading</strong>, <strong>Pump &amp; Dump</strong>, and <strong>Volume Spikes</strong>—with isolated per-symbol state and 30-second fault-tolerant checkpointing. Results are persisted to <strong>PostgreSQL</strong> and visualized on a live <strong>Grafana</strong> dashboard refreshing every 5 seconds. The entire 6-container stack launches with a single command: <code>docker compose up -d --build</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube Live Demo Video -->
+  <section class="hero is-small" id="demo-video">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Live System Demo</h2>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <div class="publication-video">
+              <iframe src="https://www.youtube.com/embed/1dSmUJVzGN4" title="Real-Time Crypto Market Anomaly Detection Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p class="subtitle is-6" style="margin-top: 0.75rem; color: #4a5568;">
+              End-to-end walkthrough: launching all 6 Docker containers, inspecting live partitions in Kafka UI, and monitoring real-time candlesticks and anomaly alerts in Grafana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Architecture -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3 has-text-centered">System Architecture</h2>
+          <div class="content has-text-justified">
+            <p>
+              Every component runs as an isolated Docker container connected over a private bridge network (<code>crypto_net</code>) with automated startup health checks:
+            </p>
+            <ul>
+              <li><strong>1. Data Ingestion (Binance WebSocket &rarr; Python Producer):</strong> Connects to <code>wss://stream.binance.com</code> without API keys, parsing 50–200 trades/sec per symbol using <code>websocket-client</code> and <code>confluent-kafka</code>.</li>
+              <li><strong>2. Message Broker (Apache Kafka KRaft):</strong> Routes events into the <code>raw-trades</code> topic across 6 symbol-keyed partitions so each coin's trade order is strictly preserved and processed in parallel.</li>
+              <li><strong>3. Stream Processing (PyFlink 2.2.0):</strong> Uses <code>key_by(symbol)</code> to spawn 30 isolated operator instances (5 operators &times; 6 coins), handling late events via 3-second watermarks and preventing quiet coins from stalling windows via 10-second idleness timeouts.</li>
+              <li><strong>4. Storage &amp; Visualization (PostgreSQL 15 &amp; Grafana 10.2):</strong> Stores compact summaries in <code>ohlc_candles</code>, <code>anomaly_events</code>, and <code>price_ticker</code> tables, queried every 5 seconds by a pre-provisioned Grafana dashboard.</li>
+            </ul>
+          </div>
+
+          <!-- Optional: Save Figure 2 or Figure 10 from your report as static/images/architecture.png -->
+          <div class="has-text-centered" style="margin-top: 1.5rem;">
+            <img src="static/images/architecture.png" alt="Real-Time Crypto Anomaly Detection System Architecture" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);" onerror="this.style.display='none'"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Detected Anomaly Patterns -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Detected Manipulation Patterns (Flink CEP)</h2>
+      <div class="columns is-multiline" style="margin-top: 1rem;">
+        
+        <!-- Pattern 1: Wash Trading -->
+        <div class="column is-4">
+          <div class="box" style="height: 100%; border-top: 4px solid #d97706;">
+            <h3 class="title is-4" style="color: #d97706;">Wash Trading</h3>
+            <p><strong>What it is:</strong> Self-trading to artificially inflate volume and make a coin appear busier than it actually is.</p>
+            <hr style="margin: 0.75rem 0;">
+            <p class="is-size-6"><strong>Detection Rule:</strong> Price swings &ge; 0.3% while volume simultaneously reaches &ge; 1.5&times; the rolling average across the last 60 trades.</p>
+            <p class="is-size-6" style="margin-top: 0.5rem;"><strong>Flink State:</strong> Bounded <code>ListState</code> (last 60 prices &amp; volumes per symbol).</p>
+          </div>
+        </div>
+
+        <!-- Pattern 2: Pump & Dump -->
+        <div class="column is-4">
+          <div class="box" style="height: 100%; border-top: 4px solid #dc2626;">
+            <h3 class="title is-4" style="color: #dc2626;">Pump &amp; Dump</h3>
+            <p><strong>What it is:</strong> Coordinated rapid price inflation followed by an abrupt sell-off at the peak.</p>
+            <hr style="margin: 0.75rem 0;">
+            <p class="is-size-6"><strong>Detection Rule:</strong> Price surges &ge; 0.4% above baseline and subsequently drops &ge; 0.3% from peak within a 4-minute window.</p>
+            <p class="is-size-6" style="margin-top: 0.5rem;"><strong>Flink State:</strong> 4-variable <code>ValueState</code> machine (<code>WATCHING &rarr; PUMP_CONFIRMED &rarr; ALERT</code>).</p>
+          </div>
+        </div>
+
+        <!-- Pattern 3: Volume Spike -->
+        <div class="column is-4">
+          <div class="box" style="height: 100%; border-top: 4px solid #2563eb;">
+            <h3 class="title is-4" style="color: #2563eb;">Volume Spike</h3>
+            <p><strong>What it is:</strong> A sudden burst of high-frequency trades that frequently precedes sharp volatility or flash crashes.</p>
+            <hr style="margin: 0.75rem 0;">
+            <p class="is-size-6"><strong>Detection Rule:</strong> 10-second trade count exceeds &ge; 2.0&times; the 10-minute rolling baseline (with a 30-second alert cooldown).</p>
+            <p class="is-size-6" style="margin-top: 0.5rem;"><strong>Flink State:</strong> 60-bucket sliding <code>ListState</code> + cooldown <code>ValueState</code>.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Dashboard & Quick Start -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-variable is-6">
+        
+        <!-- Grafana Dashboard Features -->
+        <div class="column is-6">
+          <h2 class="title is-3">Grafana Live Dashboard</h2>
+          <div class="content">
+            <p>Auto-provisioned with dynamic <code>$symbol</code> and <code>$candle_size</code> (<code>1min</code> / <code>5min</code>) dropdown selectors across five real-time panels:</p>
+            <ul>
+              <li><strong>Live Price Ticker:</strong> Latest close price and timestamp per symbol.</li>
+              <li><strong>OHLC Candlestick Chart:</strong> Real-time open, high, low, and close price bars.</li>
+              <li><strong>Trade Volume Bars:</strong> Aggregated trading volume per window.</li>
+              <li><strong>1-Hour Anomaly Counters:</strong> Color-coded counts by manipulation pattern.</li>
+              <li><strong>Live CEP Alerts Table:</strong> Timestamped feed showing pattern type, <code>MEDIUM</code>/<code>HIGH</code> severity, price change %, and volume ratio.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- One-Command Quick Start -->
+        <div class="column is-6">
+          <h2 class="title is-3">One-Command Setup</h2>
+          <div class="content">
+            <p>Only <strong>Docker</strong> is required—all images, Kafka topics, Flink JAR connectors, PostgreSQL schemas, and Grafana dashboards configure automatically:</p>
+            <pre style="background: #1e293b; color: #f8fafc; border-radius: 6px; padding: 1rem;"><code># 1. Clone the repository
+git clone https://github.com/kodandachalla/RTBDP_Project.git
+cd RTBDP_Project
+
+# 2. Build and start all 6 containers
+docker compose up -d --build
+
+# 3. Open the interfaces
+# Grafana Dashboard: http://localhost:3000 (admin / admin)
+# Apache Kafka UI:   http://localhost:8080</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Optional: Save Figure 8 from your report as static/images/dashboard.png -->
+      <div class="has-text-centered" style="margin-top: 1.5rem;">
+        <img src="static/images/dashboard.png" alt="Live Grafana Crypto Anomaly Detection Dashboard" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);" onerror="this.style.display='none'"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX Citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{Challa2026CryptoAnomaly,
+  title={Real-Time Crypto Market Anomaly Detection \&amp; Dashboard},
+  author={Challa, Kodanda},
+  year={2026},
+  howpublished={Real-Time Big Data Processing, Free University of Bozen-Bolzano},
+  url={https://kodandachalla.github.io/RTBDP_Project/}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              Built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> (adapted from <a href="https://nerfies.github.io" target="_blank">Nerfies</a>).
+              Licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

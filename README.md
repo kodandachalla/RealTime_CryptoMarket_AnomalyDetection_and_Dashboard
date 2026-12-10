@@ -140,7 +140,7 @@ docker logs flink-processor --tail 30   # OHLC + CEP alerts
 ## Project structure
 
 ```
-RTBDP_Project/
+RealTime_CryptoMarket_AnomalyDetection_and_Dashboard/
 ├── docker-compose.yml                        6 services, one-command startup
 ├── Proposal_Report_Presentation/
 │    ├── RTBDP_Presentation_Kodanda_Challa.pdf   
@@ -150,6 +150,7 @@ RTBDP_Project/
 │    ├── RTBDP_Report_Kodanda_Challa.docx
 │    └── RTBDP_Report_Kodanda_Challa.pdf
 ├── README.md                                 this file
+├── docs                                      Github IO
 ├── postgres/
 │   └── init.sql                              creates the 3 tables on first boot
 ├── grafana/
